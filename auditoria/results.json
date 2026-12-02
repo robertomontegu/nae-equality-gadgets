@@ -1,0 +1,153 @@
+{
+  "seed": 20261201,
+  "signed_trials": [
+    {
+      "internal_sites": 4,
+      "ports": 3,
+      "removed_triples": 0,
+      "retained_clauses": 12,
+      "detected": true,
+      "rejected_edited_certificate_and_missing_clause": true
+    },
+    {
+      "internal_sites": 6,
+      "ports": 5,
+      "removed_triples": 1,
+      "retained_clauses": 28,
+      "detected": true,
+      "rejected_edited_certificate_and_missing_clause": true
+    },
+    {
+      "internal_sites": 8,
+      "ports": 7,
+      "removed_triples": 2,
+      "retained_clauses": 52,
+      "detected": true,
+      "rejected_edited_certificate_and_missing_clause": true
+    },
+    {
+      "internal_sites": 16,
+      "ports": 15,
+      "removed_triples": 6,
+      "retained_clauses": 228,
+      "detected": true,
+      "rejected_edited_certificate_and_missing_clause": true
+    },
+    {
+      "internal_sites": 32,
+      "ports": 31,
+      "removed_triples": 14,
+      "retained_clauses": 964,
+      "detected": true,
+      "rejected_edited_certificate_and_missing_clause": true
+    },
+    {
+      "internal_sites": 64,
+      "ports": 63,
+      "removed_triples": 30,
+      "retained_clauses": 3972,
+      "detected": true,
+      "rejected_edited_certificate_and_missing_clause": true
+    }
+  ],
+  "sharpness_witnesses": [
+    {
+      "internal_sites": 4,
+      "negative_ports": 1,
+      "monochromatic_triples_at_optimum": 1,
+      "single_clauses_removed_at_optimum": 1
+    },
+    {
+      "internal_sites": 6,
+      "negative_ports": 1,
+      "monochromatic_triples_at_optimum": 2,
+      "single_clauses_removed_at_optimum": 2
+    },
+    {
+      "internal_sites": 6,
+      "negative_ports": 2,
+      "monochromatic_triples_at_optimum": 3,
+      "single_clauses_removed_at_optimum": 3
+    },
+    {
+      "internal_sites": 8,
+      "negative_ports": 1,
+      "monochromatic_triples_at_optimum": 3,
+      "single_clauses_removed_at_optimum": 3
+    },
+    {
+      "internal_sites": 8,
+      "negative_ports": 3,
+      "monochromatic_triples_at_optimum": 6,
+      "single_clauses_removed_at_optimum": 6
+    },
+    {
+      "internal_sites": 16,
+      "negative_ports": 1,
+      "monochromatic_triples_at_optimum": 7,
+      "single_clauses_removed_at_optimum": 7
+    },
+    {
+      "internal_sites": 16,
+      "negative_ports": 7,
+      "monochromatic_triples_at_optimum": 28,
+      "single_clauses_removed_at_optimum": 28
+    },
+    {
+      "internal_sites": 32,
+      "negative_ports": 1,
+      "monochromatic_triples_at_optimum": 15,
+      "single_clauses_removed_at_optimum": 15
+    },
+    {
+      "internal_sites": 32,
+      "negative_ports": 15,
+      "monochromatic_triples_at_optimum": 120,
+      "single_clauses_removed_at_optimum": 120
+    },
+    {
+      "internal_sites": 64,
+      "negative_ports": 1,
+      "monochromatic_triples_at_optimum": 31,
+      "single_clauses_removed_at_optimum": 31
+    },
+    {
+      "internal_sites": 64,
+      "negative_ports": 31,
+      "monochromatic_triples_at_optimum": 496,
+      "single_clauses_removed_at_optimum": 496
+    }
+  ],
+  "exhaustive_controls": [
+    {
+      "internal_sites": 4,
+      "complete_assignments": 128,
+      "all_deletion_sets_up_to_universal_bound": 1,
+      "partial_identity_assignments": 256,
+      "critical_fixed_queries": 36,
+      "critical_unspecified_queries": 12,
+      "first_destructive_deletion_sets": 6,
+      "one_extra_deletion_queries": 60
+    },
+    {
+      "internal_sites": 6,
+      "complete_assignments": 2048,
+      "all_deletion_sets_up_to_universal_bound": 16,
+      "partial_identity_assignments": 6144,
+      "critical_fixed_queries": 10150,
+      "critical_unspecified_queries": 1120,
+      "first_destructive_deletion_sets": 45,
+      "one_extra_deletion_queries": 156
+    },
+    {
+      "internal_sites": 8,
+      "complete_assignments": 32768,
+      "all_deletion_sets_up_to_universal_bound": 407,
+      "partial_identity_assignments": 98304,
+      "critical_fixed_queries": 0,
+      "critical_unspecified_queries": 0,
+      "first_destructive_deletion_sets": 196,
+      "one_extra_deletion_queries": 0
+    }
+  ]
+}
