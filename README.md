@@ -1,11 +1,11 @@
 # Exact Deletion Thresholds for Equality in 1-Factorized Not-All-Equal Gadgets
 
-Public audit draft v0.2, December 2, 2026. This English-language manuscript gives proofs of the exact violation count, the sharp deletion threshold, the first destructive deletion patterns, and a feasibility algorithm at the critical budget. Its results concern the stated family of not-all-equal gadgets.
+Audit draft v0.3, December 2, 2026. This English-language manuscript gives proofs of the exact violation count, the sharp deletion threshold, the first destructive deletion patterns, and a feasibility algorithm at the critical budget. It also gives polynomial-time recognition for signed gadgets with private internal variables and terminals that may occur in arbitrary external clauses.
 
 - [Paper](paper.pdf)
 - [LaTeX source](paper.tex)
 - [Executable audit](auditoria/README.md)
-- [Version 0.2 release](https://github.com/robertomontegu/nae-equality-gadgets/releases/tag/v0.2)
+- [Version 0.3 release](https://github.com/robertomontegu/nae-equality-gadgets/releases/tag/v0.3)
 - [Open a review issue](https://github.com/robertomontegu/nae-equality-gadgets/issues/new)
 
 To rebuild the PDF with a standard LaTeX installation, run `pdflatex paper.tex` twice from this directory. The source uses `geometry`, the AMS packages, and `hyperref`.
@@ -19,6 +19,7 @@ cd auditoria
 python3 -B audit.py > reproduced.json
 diff -u results.json reproduced.json
 python3 -B nae_equality.py verify example.cnf.json example.certificate.json
+python3 -B nae_equality.py detect-private example.cnf.json
 ```
 
 The commands compare small cases with exhaustive counts, check the signed certificates, and independently verify a certificate against its CNF. The paper contains the argument for arbitrary sizes.

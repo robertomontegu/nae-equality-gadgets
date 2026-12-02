@@ -149,5 +149,46 @@
       "first_destructive_deletion_sets": 196,
       "one_extra_deletion_queries": 0
     }
-  ]
+  ],
+  "attached_trials": [
+    {
+      "internal_sites": 8,
+      "removed_triples_at_one_internal": 2,
+      "exterior_clauses": 9,
+      "isolated_detector_missed": true,
+      "private_detector_found": true,
+      "rejected_additional_internal_clause": true,
+      "rejected_inconsistent_relative_signs": true
+    },
+    {
+      "internal_sites": 16,
+      "removed_triples_at_one_internal": 6,
+      "exterior_clauses": 9,
+      "isolated_detector_missed": true,
+      "private_detector_found": true,
+      "rejected_additional_internal_clause": true,
+      "rejected_inconsistent_relative_signs": true
+    },
+    {
+      "internal_sites": 64,
+      "removed_triples_at_one_internal": 30,
+      "exterior_clauses": 9,
+      "isolated_detector_missed": true,
+      "private_detector_found": true,
+      "rejected_additional_internal_clause": true,
+      "rejected_inconsistent_relative_signs": true
+    }
+  ],
+  "sharp_role_ambiguity": {
+    "dimension": 4,
+    "nonzero_sites": 15,
+    "supports": 35,
+    "roles_per_seed": 8,
+    "distinct_verified_private_blocks": 15
+  },
+  "shared_terminal_projection": {
+    "detected_blocks": 2,
+    "global_assignments_checked": 8192,
+    "exterior_assignments_preserved": 4
+  }
 }

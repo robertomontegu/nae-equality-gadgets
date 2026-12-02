@@ -2,13 +2,16 @@
 
 import argparse
 from copy import deepcopy
-from itertools import combinations
+from itertools import combinations, product
 import json
 from pathlib import Path
 from random import Random
 
 from critical import PartialBlock
-from nae_equality import detect, expand_certificate, negate, verify
+from nae_equality import (
+    detect, detect_private, expand_certificate, negate, role_candidates, verify,
+    verify_private,
+)
 
 
 def factorization(t):
@@ -193,6 +196,121 @@ def signed_trial(t, rng):
     }, rows, cert
 
 
+def role_key(certificate):
+    return tuple(sorted(abs(v) for v in certificate["signed_internals"]))
+
+
+def attached_trial(t, rng):
+    triples = factorization(t)
+    # Keep seed selection honest by stripping many edges from a single internal.
+    removed = {p for p in triples if 1 in p[1:]}
+    omitted = set(sorted(removed)[:t // 2 - 2])
+    retained = [p for p in triples if p not in omitted]
+    ports = list(range(t + 1, 2 * t))
+    external = [
+        (ports[0], ports[1], 2 * t),
+        (ports[0], -ports[1], ports[2]),
+        (ports[0], ports[1], -ports[2]),
+    ]
+    base = to_clauses(retained + external)
+    base.extend([(ports[3], 2 * t + 1), (ports[4], 2 * t + 1, 2 * t + 2),
+                 (-(2 * t + 2),)])
+    n = 2 * t + 2
+    labels = rng.sample(range(1_000, 1_000 + 7 * n), n)
+    phase = {v: k * rng.choice((-1, 1)) for v, k in enumerate(labels, 1)}
+
+    def switch(row):
+        return tuple(phase[v] if v > 0 else -phase[-v] for v in row)
+
+    rows = [switch(row) for row in base]
+    rng.shuffle(rows)
+    assert not detect(rows)
+    found = detect_private(rows)
+    expected = tuple(sorted(abs(phase[i]) for i in range(1, t + 1)))
+    selected = [c for c in found if role_key(c) == expected]
+    assert len(selected) == 1 and all(verify_private(rows, c) for c in found)
+    cert, = selected
+    expected_ports = {phase[i] for i in ports}
+    assert set(cert["signed_ports"]) in (expected_ports, {-l for l in expected_ports})
+
+    # Ordinary equality survives adding premises. Privacy must fail.
+    invaded = rows + [switch((1, 2 * t + 1))]
+    assert verify(invaded, cert) and not verify_private(invaded, cert)
+    assert all(role_key(c) != expected for c in detect_private(invaded))
+
+    # Changing only one relative sign leaves every support unchanged.
+    p, a, b = retained[0]
+    original = set(to_clauses([switch((p, a, b))]))
+    inconsistent = ([row for row in rows if row not in original] +
+                    to_clauses([switch((p, -a, b))]))
+    assert not verify_private(inconsistent, cert)
+    assert all(role_key(c) != expected for c in detect_private(inconsistent))
+    return {
+        "internal_sites": t,
+        "removed_triples_at_one_internal": len(omitted),
+        "exterior_clauses": len(base) - 2 * len(retained),
+        "isolated_detector_missed": True,
+        "private_detector_found": True,
+        "rejected_additional_internal_clause": True,
+        "rejected_inconsistent_relative_signs": True,
+    }
+
+
+def projective_role_trial(m):
+    sites = set(range(1, 1 << m))
+    supports = sorted({tuple(sorted((a, b, a ^ b))) for a, b in combinations(sites, 2)})
+    parity_one = {
+        f: tuple(v for v in sorted(sites) if count_bits(f & v) % 2)
+        for f in sites
+    }
+    t = 1 << (m - 1)
+    for seed in sorted(sites):
+        expected = {part for part in parity_one.values() if seed in part}
+        actual = set(role_candidates(sites, seed, supports, t))
+        assert actual == expected and len(actual) == t
+    rows = to_clauses(supports)
+    certificates = detect_private(rows)
+    assert not detect(rows)
+    assert {role_key(c) for c in certificates} == set(parity_one.values())
+    assert len(certificates) == len(sites)
+    assert all(verify_private(rows, c) for c in certificates)
+    return {
+        "dimension": m,
+        "nonzero_sites": len(sites),
+        "supports": len(supports),
+        "roles_per_seed": t,
+        "distinct_verified_private_blocks": len(certificates),
+    }
+
+
+def shared_terminal_projection_trial():
+    """Exhaustively compare the global projection when two blocks share terminals."""
+    first = (-1, 2, -3, 4, -9, 10, -11)
+    second = (5, -6, 7, -8, -9, 10, -11)
+    blocks = [to_clauses(tuple(labels[v - 1] for v in row) for row in factorization(4))
+              for labels in (first, second)]
+    outside = to_clauses([(9, 12, 13)]) + [(-10, 12), (11, 13)]
+    rows = blocks[0] + blocks[1] + outside
+    assert not detect(rows)
+    certificates = detect_private(rows)
+    expected_roles = {(1, 2, 3, 4), (5, 6, 7, 8)}
+    assert {role_key(cert) for cert in certificates} == expected_roles
+    assert all(verify_private(rows, cert) for cert in certificates)
+
+    projection = set()
+    for word in product((0, 1), repeat=13):
+        if satisfies(rows, dict(enumerate(word, 1))):
+            projection.add(word[8:])
+    reduced = set()
+    for word in product((0, 1), repeat=5):
+        p, q, r = word[:3]
+        if p == r and p != q and satisfies(outside, dict(enumerate(word, 9))):
+            reduced.add(word)
+    assert projection == reduced and len(projection) == 4
+    return {"detected_blocks": len(certificates), "global_assignments_checked": 1 << 13,
+            "exterior_assignments_preserved": len(projection)}
+
+
 def sharpness(t):
     triples = factorization(t)
     b = t - 1
@@ -242,6 +360,9 @@ def main():
         "signed_trials": signed,
         "sharpness_witnesses": [w for t in sizes for w in sharpness(t)],
         "exhaustive_controls": [exhaustive(t) for t in (4, 6, 8)],
+        "attached_trials": [attached_trial(t, rng) for t in (8, 16, 64)],
+        "sharp_role_ambiguity": projective_role_trial(4),
+        "shared_terminal_projection": shared_terminal_projection_trial(),
     }
     print(json.dumps(output, indent=2))
 

@@ -15,6 +15,8 @@ python3 -B audit.py > reproduced.json
 diff -u results.json reproduced.json
 python3 -B nae_equality.py verify example.cnf.json example.certificate.json
 python3 -B nae_equality.py detect example.cnf.json
+python3 -B nae_equality.py verify-private example.cnf.json example.certificate.json
+python3 -B nae_equality.py detect-private example.cnf.json
 ~~~
 
 The verifier prints **{"valid": true}** for the supplied example. The detector
@@ -52,14 +54,31 @@ python3 -B audit.py --write-example regenerated
   up to global complement, that both unanimous port values extend in the
   selected block, and that a malformed certificate or a missing premise
   is rejected.
+- **attached_trials** adds exterior NAE, unit, binary and ternary clauses to
+  signed, permuted blocks with 8, 16 and 64 internal sites. All omitted triples
+  in each trial meet one internal. The isolated detector misses these three
+  blocks and the private-internal detector finds them. The audit then checks
+  rejection after adding a clause that uses an internal, and after changing
+  one relative sign while retaining the same ternary supports.
+- **sharp_role_ambiguity** uses the 15 nonzero points of \(\mathbb F_2^4\)
+  with all supports \(\{a,b,a+b\}\). The audit checks every seed against
+  the eight anchored linear forms and verifies all 15 distinct resulting
+  blocks.
+- **shared_terminal_projection** recognizes two signed blocks sharing all
+  their terminals. An exhaustive check of all 8,192 assignments finds the same
+  four exterior assignments as the CNF reduced by signed equalities.
 
 The algorithms are defined in **nae_equality.py** and **critical.py**.
 **nae_equality.py** verifies the existence of the specified NAE premises in a
-CNF. Its discovery routine considers isolated components of the graph of
-opposite ternary clause pairs with a unique sign pattern per support and a
-coherent signing. **critical.py** assumes the roles of the sites are given. It
-tests existence at the critical budget or within a supplied maximum excess.
-It accepts either a fixed port word or a specified number of negative ports.
+CNF. **detect** considers isolated components of the graph of opposite ternary
+clause pairs with a unique sign pattern per support and a coherent signing.
+**detect-private** finds blocks whose internals appear only in their own
+clauses, allowing arbitrary exterior clauses on the ports. For each candidate
+seed it solves the affine equations for roles over \(\mathbb F_2\) and
+checks up to \(t\) assignments. **critical.py** assumes the roles of the sites
+are given. It tests existence at the critical budget or within a supplied
+maximum excess. It accepts either a fixed port word or a specified number
+of negative ports.
 
 ## Certificate schema
 
@@ -82,6 +101,13 @@ that the specified signed port literals must be equal in every satisfying
 assignment of the input CNF. For the selected block alone, each of the two
 unanimous assignments has an extension.
 
+The private verifier uses the same schema. It checks that the selected
+clauses exhaust the clauses touching any internal site after normalization.
+Normalization discards tautologies, removes repeated literals, and combines
+duplicate clauses. Equivalently, existentially quantifying the internal
+sites of a private block replaces the block by its signed port equality and
+leaves the exterior clauses in the formula.
+
 This standalone artifact adapts the matching-system checks from earlier work
-in the same project. It adds the critical-budget tests and uses the Python
-standard library.
+in the same project. It includes the critical-budget and private-recognition
+tests and uses the Python standard library.
