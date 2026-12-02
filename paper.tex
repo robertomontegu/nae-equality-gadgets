@@ -4,7 +4,8 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
     pdftitle={Exact Deletion Thresholds for Equality in 1-Factorized Not-All-Equal Gadgets},
-    pdfsubject={Version 0.1 for public mathematical audit}
+    pdfsubject={Version 0.2 for public mathematical audit},
+    pdfauthor={Roberto Montegu}
 }
 
 \newtheorem{theorem}{Theorem}
@@ -12,11 +13,9 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\NAE}{\operatorname{NAE}}
 
-% Enter the confirmed human contributor name(s) before repository deposit.
-\newcommand{\paperauthor}{Public audit draft --- contributor details pending}
 \title{Exact Deletion Thresholds for Equality\\ in 1-Factorized Not-All-Equal Gadgets}
-\author{\paperauthor}
-\date{Version 0.1 \quad December 1, 2026}
+\author{Roberto Montegu}
+\date{Version 0.2 \quad December 2, 2026}
 
 \begin{document}
 \maketitle
@@ -145,11 +144,13 @@ The certificate specifies the signed sites and the triples of each matching. A v
 
 \section{Reproducibility and scope}
 
-The \href{https://github.com/robertomontegu/nae-equality-gadgets/tree/v0.1}{versioned GitHub artifact} contains a dependency-free Python implementation and a deterministic audit in \texttt{auditoria/}. Run \texttt{python3 -B audit.py} there to regenerate the recorded JSON results. The audit checks \(34{,}944\) assignments of complete systems with \(t\in\{4,6,8\}\) and \(104{,}704\) assignments of selected partial systems. It compares all \(424\) small deletion sets within the universal tolerance and checks the classification at the first destructive budget. Direct enumeration also corroborates \(11{,}318\) queries at the critical budget and \(216\) at one deletion above it. In the largest signed recognition test, the verifier accepts a block with \(64\) internal sites, \(63\) terminals, and \(30\) deleted triples. The deductions for all \(t\) use the proofs above.
+The \href{https://github.com/robertomontegu/nae-equality-gadgets/tree/v0.2}{versioned GitHub artifact} contains a dependency-free Python implementation and a deterministic audit in \texttt{auditoria/}. Run \texttt{python3 -B audit.py} there to regenerate the recorded JSON results. The audit checks \(34{,}944\) assignments of complete systems with \(t\in\{4,6,8\}\) and \(104{,}704\) assignments of selected partial systems. It compares all \(424\) small deletion sets within the universal tolerance and checks the classification at the first destructive budget. Direct enumeration also corroborates \(11{,}318\) queries at the critical budget and \(216\) at one deletion above it. In the largest signed recognition test, the verifier accepts a block with \(64\) internal sites, \(63\) terminals, and \(30\) deleted triples. The deductions for all \(t\) use the proofs above.
 
 The results concern the stated matching systems and the certificates they yield when recognized. The recognition and cut identity are local components of constraint reasoning. They give a polynomial-time decision procedure for the stated feasibility problem near a critical budget.
 
-\paragraph{Provenance and use of generative AI.} The project lead directed the investigation and requested the successive tests. \mbox{OpenAI} Codex produced the English draft and contributed substantially to the mathematical derivations, proof checks, Python implementation, and computational audit. This draft is open for independent scrutiny. The extent of human checking and understanding should be recorded by the responsible contributor before a preprint deposit.
+\paragraph{Provenance and use of generative AI.} Roberto Montegu directed the investigation and requested the successive tests. \mbox{OpenAI} Codex produced the English manuscript and contributed substantially to the mathematical derivations, proof checks, Python implementation, and computational audit. The contributor reports that human review of the proofs is pending. The manuscript and audit are available for independent scrutiny.
+
+\paragraph{License.} The manuscript is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}. The audit code is distributed under the MIT License.
 
 \begin{thebibliography}{9}
 \bibitem{Schaefer}
